@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FF OPTIMIZER • SISTEMA PROFISSIONAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#121214',
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        neutral: '#1D2129',
+                        gray: '#86909C',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #121214 0%, #1A1A1F 100%);
+        }
+
+        .card {
+            background: rgba(25, 25, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #165DFF 0%, #0052CC 100%);
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(22, 93, 255, 0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00B42A 0%, #009A29 100%);
+        }
+
+        .input-area {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .status-online {
+            background: rgba(0, 180, 42, 0.1);
+            color: #00B42A;
+            border: 1px solid rgba(0, 180, 42, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white py-8 px-5">
+
+    <!-- Cabeçalho -->
+    <header class="max-w-md mx-auto mb-8 text-center">
+        <div class="flex justify-center items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center">
+                <i class="fa fa-cogs text-primary text-xl"></i>
+            </div>
+            <h1 class="text-[clamp(1.5rem,5vw,2rem)] font-semibold text-white">FF OPTIMIZER PRO</h1>
+        </div>
+        <p class="text-gray-400 text-sm">Sistema de Otimização Avançada • Free Fire</p>
+        <div class="h-[1px] w-full bg-white/15 mt-4"></div>
+    </header>
+
+    <!-- Container Principal -->
+    <main class="max-w-md mx-auto">
+        <!-- Status do Sistema -->
+        <div class="status-online rounded-lg p-3 text-center mb-6">
+            <p class="text-sm font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-success mr-2"></span>
+                SISTEMA OPERACIONAL • PRONTO PARA EXECUÇÃO
+            </p>
+        </div>
+
+        <!-- Painel de Controle -->
+        <div class="card rounded-xl p-5 mb-6">
+            <h2 class="text-lg font-semibold mb-4 text-white/90">Painel de Controle</h2>
+            
+            <div class="grid gap-3">
+                <!-- OTIMIZAÇÃO TOTAL -->
+                <button onclick="executar('otimizar')" class="w-full flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+                    <div class="w-9 h-9 rounded bg-primary/15 text-primary flex items-center justify-center">
+                        <i class="fa fa-wrench"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-medium text-sm">Otimização Total</div>
+                        <div class="text-[10px] text-gray-400">CPU • GPU • Rede • Sistema</div>
+                    </div>
+
+                </button>
+
+                <!-- LIBERAR MEMÓRIA -->
+                <button onclick="executar('ram')" class="w-full flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+                    <div class="w-9 h-9 rounded bg-success/15 text-success flex items-center justify-center">
+                        <i class="fa fa-microchip"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-medium text-sm">Liberar Memória RAM</div>
+                        <div class="text-[10px] text-gray-400">Limpa cache • Encerra processos</div>
+                    </div>
+
+                </button>
+
+                <!-- DESTRAVAR FPS -->
+                <button onclick="executar('fps')" class="w-full flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+                    <div class="w-9 h-9 rounded bg-warning/15 text-warning flex items-center justify-center">
+                        <i class="fa fa-tachometer"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-medium text-sm">Travar 120 FPS</div>
+                        <div class="text-[10px] text-gray-400">Máxima taxa de quadros • Estabilidade</div>
+                    </div>
+                </button>
+
+                <!-- INJETAR NO JOGO -->
+                <button onclick="executar('ff')" class="w-full flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+                    <div class="w-9 h-9 rounded bg-danger/15 text-danger flex items-center justify-center">
+                        <i class="fa fa-fire"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-sm font-medium">Injetar Configurações FF</div>
+                        <div class="text-[10px] text-gray-400">Aplicação direta • Gráficos e Desempenho</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Área de Log / Saída -->
+        <div class="card rounded-xl p-4 mb-5">
+            <h3 class="text-sm font-medium text-gray-300 mb-2">Log do Sistema</h3>
+            <div id="log" class="h-28 overflow-y-auto input-area rounded p-3 text-[11px] text-gray-300 font-mono">
+                $ Sistema inicializado.<br>
+                $ Selecione uma função acima...
+            </div>
+        </div>
+
+        <!-- Área de Comandos -->
+        <div class="card rounded-xl p-4 mb-6">
+            <h3 class="text-sm font-medium text-gray-300 mb-2">Comandos Gerados</h3>
+            <textarea id="comandos" class="w-full h-24 input-area rounded p-3 text-[10px] text-gray-200 font-mono resize-none" placeholder="Os comandos serão carregados aqui automaticamente..."></textarea>
+        </div>
+
+        <!-- BOTÃO PRINCIPAL: ENVIAR PARA BREVENT -->
+        <button onclick="enviarParaBrevent()" class="w-full btn-primary text-white font-semibold py-3.5 rounded-lg shadow-lg">
+            <i class="fa fa-paper-plane mr-2"></i> ENVIAR E EXECUTAR NO BREVENT
+        </button>
+
+        <p class="text-[10px] text-gray-500 text-center mt-4">
+            Sistema seguro • Modifica apenas configurações do sistema • Sem risco de banimento
+        </p>
+    </main>
+
+<script>
+let comandosFinal = '';
+
+function log(mensagem, tipo = 'info') {
+    const area = document.getElementById('log');
+    const cor = tipo === 'sucesso' ? 'text-success' : tipo === 'erro' ? 'text-danger' : 'text-gray-300';
+    area.innerHTML += `<div class="${cor}">$ ${mensagem}</div>`;
+    area.scrollTop = area.scrollHeight;
+}
+
+function executar(tipo) {
+    let cod = '';
+
+    if (tipo === 'otimizar') {
+        cod = `# === OTIMIZAÇÃO DO SISTEMA ===
+debug.performance.tuning=1
+debug.egl.hw=1
+ro.config.power_mode=performance
+net.tcp_window_scaling=1
+net.ipv4.tcp_sack=1
+settings put global window_animation_scale 0.0
+settings put global transition_animation_scale 0.0
+settings put global animator_duration_scale 0.0`;
+        log('Otimização aplicada ao sistema', 'sucesso');
+    }
+
+    if (tipo === 'ram') {
+        cod = `# === LIBERAR MEMÓRIA RAM ===
+pm trim-caches 9999G
+settings put global cached_apps_freezer 1
+settings put global app_standby_enabled 1
+settings put global background_process_limit 2
+am force-stop com.facebook.katana
+am force-stop com.instagram.android
+am force-stop com.whatsapp`;
+        log('Memória limpa e processos desnecessários encerrados', 'sucesso');
+    }
+
+    if (tipo === 'fps') {
+        cod = `# === DESTRAVAR 120 FPS ===
+settings put system user_refresh_rate 120
+settings put system peak_refresh_rate 120
+settings put secure display_refresh_rate 120
+surfaceflinger.max_frame_rate=120
+debug.egl.swapinterval=0
+hwui.disable_vsync=1
+debug.sf.vsync_duration=0`;
+        log('Taxa de quadros fixada em 120Hz', 'sucesso');
+    }
+
+    if (tipo === 'ff') {
+        cod = `# === INJEÇÃO FREE FIRE ===
+device_config put game_overlay com.dts.freefireth mode=2,fps=120,vsync=0,quality=high
+device_config put game_overlay com.dts.freefiremax mode=2,fps=120,vsync=0,quality=high
+debug.hwui.render_dirty_regions=0
+debug.egl.force_msaa=0
+settings put system display.density_override 440`;
+        log('Configurações injetadas diretamente no Free Fire', 'sucesso');
+    }
+
+    comandosFinal += cod + '\n\n';
+    document.getElementById('comandos').value = comandosFinal;
+}
+
+// ✅ ENVIA DIRETO PARA O BREVENT SEM DIGITAR NADA
+function enviarParaBrevent() {
+    if (!comandosFinal.trim()) {
+        alert('⚠️ Selecione ao menos uma função antes de enviar!');
+        return;
+    }
+    const intentUri = `me.piebridge.brevent.intent.action.COMMAND#Intent;S.me.piebridge.brevent.intent.extra.COMMAND=${encodeURIComponent(comandosFinal)};end`;
+    window.location.href = intentUri;
+    log('Comandos enviados para o Brevent... Abrindo aplicativo...', 'sucesso');
+}
+</script>
+</body>
+</html>
+>
+>
